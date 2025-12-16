@@ -1,0 +1,26 @@
+version: "3"
+
+services:
+  lb:
+    build: ./lb
+    ports:
+      - "9000:9000"
+    depends_on:
+      - backend1
+      - backend2
+      - backend3
+
+  backend1:
+    build: ./backend
+    environment:
+      - SERVER_ID=1
+
+  backend2:
+    build: ./backend
+    environment:
+      - SERVER_ID=2
+
+  backend3:
+    build: ./backend
+    environment:
+      - SERVER_ID=3
